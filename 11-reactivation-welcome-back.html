@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template 11: Reactivation | Welcome Back</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #fef7f0;
+            --secondary: #ffffff;
+            --accent: #ea580c;
+            --accent-light: #fff7ed;
+            --success: #16a34a;
+            --text: #1c1917;
+            --text-muted: #78716c;
+            --border: #e7e5e4;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background: var(--primary); color: var(--text); }
+        .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+        /* Header */
+        header {
+            background: var(--secondary);
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 24px; font-weight: 800; color: var(--accent); }
+        .help-link {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        /* Hero */
+        .hero {
+            background: var(--secondary);
+            padding: 60px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .welcome-emoji {
+            font-size: 56px;
+            margin-bottom: 24px;
+        }
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 44px);
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .hero h1 span { color: var(--accent); }
+        .hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        /* Login Card */
+        .login-section {
+            padding: 48px 0;
+        }
+        .login-card {
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .login-header h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .login-header p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-light);
+        }
+        .forgot-link {
+            display: block;
+            text-align: right;
+            font-size: 13px;
+            color: var(--accent);
+            text-decoration: none;
+            margin-top: 8px;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 8px;
+        }
+        .login-btn:hover {
+            background: #c2410c;
+            transform: translateY(-2px);
+        }
+        .login-divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 24px 0;
+        }
+        .login-divider::before,
+        .login-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+        .login-divider span {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .support-box {
+            text-align: center;
+            padding: 16px;
+            background: var(--accent-light);
+            border-radius: 10px;
+        }
+        .support-box p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .support-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* What's New Section */
+        .new-section {
+            padding: 60px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 40px;
+        }
+        .new-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .new-card {
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .new-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+        .new-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .new-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+        .new-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .new-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Offer Banner */
+        .offer-banner {
+            background: linear-gradient(135deg, var(--accent), #fb923c);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            color: white;
+            margin: 40px 0;
+        }
+        .offer-banner h3 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .offer-banner p {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 24px;
+        }
+        .offer-cta {
+            display: inline-flex;
+            padding: 14px 32px;
+            background: white;
+            color: var(--accent);
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        /* Trust & Payments */
+        .trust-section {
+            padding: 40px 0;
+            background: var(--secondary);
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+        .trust-row {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .trust-item {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .payments-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .payment-badge {
+            padding: 8px 14px;
+            background: var(--primary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* T&Cs */
+        .tcs-section {
+            padding: 32px 0;
+            text-align: center;
+        }
+        .tcs-text {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        .rg-badges {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .rg-badge { font-size: 13px; opacity: 0.7; }
+        .rg-text { font-size: 12px; opacity: 0.5; }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .new-grid { grid-template-columns: 1fr; }
+            .login-card { padding: 32px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo">🎯 BetBack</div>
+                <a href="#" class="help-link">💬 Need help?</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="welcome-emoji">👋</div>
+            <h1>Welcome <span>Back!</span></h1>
+            <p>We've missed you! Log in to see what's new and claim your special return offer.</p>
+        </div>
+    </section>
+
+    <section class="login-section">
+        <div class="container">
+            <div class="login-card">
+                <div class="login-header">
+                    <h2>Log In to Your Account</h2>
+                    <p>Access your account and special offers</p>
+                </div>
+                <form>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" placeholder="you@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-input" placeholder="Enter your password">
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="login-btn">Log In to Claim Offer →</button>
+                </form>
+                <div class="login-divider"><span>Having trouble?</span></div>
+                <div class="support-box">
+                    <p>Can't access your account?</p>
+                    <a href="#" class="support-link">💬 Chat with Support</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="new-section">
+        <div class="container">
+            <h2 class="section-title">What's New Since You Left</h2>
+            <div class="new-grid">
+                <div class="new-card">
+                    <span class="new-badge">New</span>
+                    <div class="new-icon">⚡</div>
+                    <h3 class="new-title">Faster Cash Outs</h3>
+                    <p class="new-desc">Withdrawals now processed in under 2 hours. Get your winnings faster.</p>
+                </div>
+                <div class="new-card">
+                    <span class="new-badge">New</span>
+                    <div class="new-icon">🎰</div>
+                    <h3 class="new-title">500+ New Games</h3>
+                    <p class="new-desc">We've added hundreds of new slots and casino games to explore.</p>
+                </div>
+                <div class="new-card">
+                    <span class="new-badge">New</span>
+                    <div class="new-icon">📱</div>
+                    <h3 class="new-title">Improved App</h3>
+                    <p class="new-desc">Redesigned mobile app with live streaming and quick bet features.</p>
+                </div>
+            </div>
+
+            <div class="offer-banner">
+                <h3>Your Welcome Back Bonus</h3>
+                <p>Log in now and get a special £25 free bet, just for returning!</p>
+                <button class="offer-cta">Log In to Claim</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="trust-section">
+        <div class="container">
+            <div class="trust-row">
+                <span class="trust-item">🛡️ UKGC Licensed</span>
+                <span class="trust-item">🔒 SSL Secured</span>
+                <span class="trust-item">⚡ Fast Withdrawals</span>
+            </div>
+            <div class="payments-row">
+                <span class="payment-badge">💳 Visa</span>
+                <span class="payment-badge">💳 Mastercard</span>
+                <span class="payment-badge">🅿️ PayPal</span>
+                <span class="payment-badge">🍎 Apple Pay</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="tcs-section">
+        <div class="container">
+            <p class="tcs-text">Welcome back offer for returning customers only. Must have been inactive for 30+ days. £25 free bet credited on login. Free bet expires in 7 days. Min odds 1/1. T&Cs apply. 18+. BeGambleAware.org</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="rg-badges">
+                <span class="rg-badge">🔞 18+</span>
+                <span class="rg-badge">🛡️ Play Responsibly</span>
+                <span class="rg-badge">ℹ️ BeGambleAware.org</span>
+            </div>
+            <p class="rg-text">Gamble responsibly. Gambling can be addictive.</p>
+        </div>
+    </footer>
+</body>
+</html>

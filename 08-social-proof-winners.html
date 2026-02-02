@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template 8: Social Proof & Winners | Community-Driven</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #09090b;
+            --secondary: #18181b;
+            --card: #1f1f23;
+            --accent: #f97316;
+            --accent-glow: rgba(249, 115, 22, 0.3);
+            --success: #22c55e;
+            --text: #ffffff;
+            --text-muted: #a1a1aa;
+            --border: rgba(255,255,255,0.08);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background: var(--primary); color: var(--text); }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+        /* Live Activity Bar */
+        .live-bar {
+            background: var(--secondary);
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+        }
+        .live-ticker {
+            display: flex;
+            gap: 48px;
+            animation: ticker 30s linear infinite;
+        }
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .ticker-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .ticker-item .win { color: var(--success); font-weight: 700; }
+
+        /* Header */
+        header {
+            padding: 16px 0;
+            background: rgba(9, 9, 11, 0.9);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 24px; font-weight: 900; }
+        .logo span { color: var(--accent); }
+        .header-btns { display: flex; gap: 12px; }
+        .btn { padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; transition: 0.2s; }
+        .btn-ghost { background: transparent; color: var(--text); }
+        .btn-accent { background: var(--accent); color: white; }
+        .btn-accent:hover { box-shadow: 0 8px 20px var(--accent-glow); }
+
+        /* Hero */
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 400px;
+            background: radial-gradient(ellipse, var(--accent-glow) 0%, transparent 70%);
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(34, 197, 94, 0.15);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--success);
+            margin-bottom: 24px;
+        }
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 56px);
+            font-weight: 900;
+            margin-bottom: 16px;
+        }
+        .hero h1 .count { color: var(--accent); }
+        .hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 0 auto 32px;
+        }
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 48px;
+            background: var(--accent);
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .hero-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px var(--accent-glow);
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 48px;
+        }
+        .stat-item { text-align: center; }
+        .stat-num {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--accent);
+        }
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Popular Picks */
+        .popular-section {
+            padding: 60px 0;
+            background: var(--secondary);
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+        .section-title {
+            font-size: 24px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .see-all {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .picks-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .pick-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s;
+        }
+        .pick-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+        .pick-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .pick-sport {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .pick-backers {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--success);
+        }
+        .pick-match {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .pick-selection {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+        .pick-odds {
+            display: inline-block;
+            background: rgba(249, 115, 22, 0.15);
+            border: 1px solid rgba(249, 115, 22, 0.3);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        /* Recent Wins */
+        .wins-section {
+            padding: 60px 0;
+        }
+        .wins-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .win-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .win-avatar {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--accent), #fb923c);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        .win-details { flex: 1; }
+        .win-user {
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .win-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .win-amount {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--success);
+        }
+
+        /* Trustpilot */
+        .trust-section {
+            padding: 60px 0;
+            background: var(--secondary);
+        }
+        .trust-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .trust-header h2 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+        .trust-header p { color: var(--text-muted); }
+        .trustpilot-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            max-width: 500px;
+            margin: 0 auto 32px;
+        }
+        .tp-logo { font-size: 20px; font-weight: 800; color: #00b67a; }
+        .tp-stars { display: flex; gap: 4px; }
+        .tp-star {
+            width: 24px;
+            height: 24px;
+            background: #00b67a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+        .tp-score { font-size: 32px; font-weight: 900; }
+        .tp-reviews { font-size: 13px; color: var(--text-muted); }
+        .reviews-scroll {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 16px;
+        }
+        .review-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            min-width: 300px;
+            flex-shrink: 0;
+        }
+        .review-stars {
+            color: #00b67a;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+        .review-text {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        .review-author {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Offer */
+        .offer-section {
+            padding: 60px 0;
+        }
+        .offer-box {
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(249, 115, 22, 0.05));
+            border: 1px solid rgba(249, 115, 22, 0.3);
+            border-radius: 24px;
+            padding: 48px;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .offer-value {
+            font-size: 64px;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+        .offer-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .offer-desc {
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+        .offer-cta {
+            display: inline-flex;
+            padding: 18px 48px;
+            background: var(--accent);
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        /* Payments & T&Cs */
+        .payments-tcs {
+            padding: 40px 0;
+            background: var(--secondary);
+            text-align: center;
+        }
+        .payments-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .payment-badge {
+            padding: 10px 16px;
+            background: var(--card);
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .tcs-text {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            padding: 32px 0;
+            text-align: center;
+        }
+        .rg-badges {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .rg-badge { font-size: 12px; color: var(--text-muted); }
+        .rg-text { font-size: 11px; color: var(--text-muted); }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .picks-grid { grid-template-columns: 1fr; }
+            .wins-grid { grid-template-columns: 1fr; }
+            .hero-stats { flex-direction: column; gap: 24px; }
+            .trustpilot-box { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="live-bar">
+        <div class="live-ticker">
+            <span class="ticker-item">🎉 James T. just won <span class="win">£2,340</span> on Man City vs Liverpool</span>
+            <span class="ticker-item">🎰 Sarah M. hit <span class="win">£890</span> on Sweet Bonanza</span>
+            <span class="ticker-item">⚽ Mark P. cashed out <span class="win">£1,200</span> on Premier League acca</span>
+            <span class="ticker-item">🏀 Lisa K. won <span class="win">£567</span> on Lakers game</span>
+            <span class="ticker-item">🎉 James T. just won <span class="win">£2,340</span> on Man City vs Liverpool</span>
+            <span class="ticker-item">🎰 Sarah M. hit <span class="win">£890</span> on Sweet Bonanza</span>
+            <span class="ticker-item">⚽ Mark P. cashed out <span class="win">£1,200</span> on Premier League acca</span>
+            <span class="ticker-item">🏀 Lisa K. won <span class="win">£567</span> on Lakers game</span>
+        </div>
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo">Bet<span>Social</span></div>
+                <div class="header-btns">
+                    <button class="btn btn-ghost">Log In</button>
+                    <button class="btn btn-accent">Join Now</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">
+                <span class="live-dot"></span>
+                <span id="onlineCount">8,429</span> betting right now
+            </div>
+            <h1>Join <span class="count">2.4 Million</span> Winners</h1>
+            <p>See what everyone's betting on. Follow the action, join the community, win together.</p>
+            <button class="hero-cta">Join the Action →</button>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-num">£47M</div>
+                    <div class="stat-label">Won This Month</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">156K</div>
+                    <div class="stat-label">Bets Placed Today</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">4.7★</div>
+                    <div class="stat-label">Trustpilot Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="popular-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">🔥 Popular Picks Right Now</h2>
+                <a href="#" class="see-all">See all →</a>
+            </div>
+            <div class="picks-grid">
+                <div class="pick-card">
+                    <div class="pick-header">
+                        <span class="pick-sport">⚽ Premier League</span>
+                        <span class="pick-backers">👥 2,341 backing</span>
+                    </div>
+                    <div class="pick-match">Arsenal vs Chelsea</div>
+                    <div class="pick-selection">Arsenal to Win</div>
+                    <span class="pick-odds">2.15</span>
+                </div>
+                <div class="pick-card">
+                    <div class="pick-header">
+                        <span class="pick-sport">🏀 NBA</span>
+                        <span class="pick-backers">👥 1,892 backing</span>
+                    </div>
+                    <div class="pick-match">Lakers @ Celtics</div>
+                    <div class="pick-selection">Over 220.5 Points</div>
+                    <span class="pick-odds">1.91</span>
+                </div>
+                <div class="pick-card">
+                    <div class="pick-header">
+                        <span class="pick-sport">🎾 ATP Tour</span>
+                        <span class="pick-backers">👥 987 backing</span>
+                    </div>
+                    <div class="pick-match">Djokovic vs Alcaraz</div>
+                    <div class="pick-selection">Alcaraz to Win</div>
+                    <span class="pick-odds">2.40</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="wins-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">🎉 Recent Big Wins</h2>
+                <a href="#" class="see-all">See all →</a>
+            </div>
+            <div class="wins-grid">
+                <div class="win-card">
+                    <div class="win-avatar">👤</div>
+                    <div class="win-details">
+                        <div class="win-user">James T.</div>
+                        <div class="win-desc">5-fold Premier League acca</div>
+                    </div>
+                    <div class="win-amount">£2,340</div>
+                </div>
+                <div class="win-card">
+                    <div class="win-avatar">👤</div>
+                    <div class="win-details">
+                        <div class="win-user">Sarah M.</div>
+                        <div class="win-desc">Sweet Bonanza Slot</div>
+                    </div>
+                    <div class="win-amount">£890</div>
+                </div>
+                <div class="win-card">
+                    <div class="win-avatar">👤</div>
+                    <div class="win-details">
+                        <div class="win-user">Mark P.</div>
+                        <div class="win-desc">Cash Out - Liverpool vs Man Utd</div>
+                    </div>
+                    <div class="win-amount">£1,200</div>
+                </div>
+                <div class="win-card">
+                    <div class="win-avatar">👤</div>
+                    <div class="win-details">
+                        <div class="win-user">Lisa K.</div>
+                        <div class="win-desc">NBA Player Props</div>
+                    </div>
+                    <div class="win-amount">£567</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="trust-section">
+        <div class="container">
+            <div class="trust-header">
+                <h2>What Players Say</h2>
+                <p>Real reviews from verified customers</p>
+            </div>
+            <div class="trustpilot-box">
+                <div>
+                    <div class="tp-logo">★ Trustpilot</div>
+                    <div class="tp-stars">
+                        <div class="tp-star">★</div>
+                        <div class="tp-star">★</div>
+                        <div class="tp-star">★</div>
+                        <div class="tp-star">★</div>
+                        <div class="tp-star" style="background: linear-gradient(90deg, #00b67a 70%, #444 70%);">★</div>
+                    </div>
+                </div>
+                <div>
+                    <div class="tp-score">4.7/5</div>
+                    <div class="tp-reviews">12,847 reviews</div>
+                </div>
+            </div>
+            <div class="reviews-scroll">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Love being able to see what others are betting on. Makes picking winners so much easier!"</p>
+                    <p class="review-author">— Tom R., London</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Fast payouts and great community. Finally a betting site that feels fun."</p>
+                    <p class="review-author">— Emma S., Manchester</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Won £500 last week following the popular picks. This app is brilliant!"</p>
+                    <p class="review-author">— David K., Birmingham</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="offer-section">
+        <div class="container">
+            <div class="offer-box">
+                <div class="offer-value">£50</div>
+                <h2 class="offer-title">In Free Bets</h2>
+                <p class="offer-desc">Join 2.4 million players. Bet £10, get £50 free.</p>
+                <button class="offer-cta">Join the Winners →</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="payments-tcs">
+        <div class="container">
+            <div class="payments-row">
+                <span class="payment-badge">💳 Visa</span>
+                <span class="payment-badge">💳 Mastercard</span>
+                <span class="payment-badge">🅿️ PayPal</span>
+                <span class="payment-badge">🍎 Apple Pay</span>
+            </div>
+            <p class="tcs-text">New customers only. 18+. Bet £10 get £50 in free bets. Min deposit £10. Qualifying bet at odds 1/2 or greater. Free bets credited within 24 hours. 7-day expiry. T&Cs apply. BeGambleAware.org. Win claims shown are from real verified customers. Individual results vary.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="rg-badges">
+                <span class="rg-badge">🔞 18+</span>
+                <span class="rg-badge">🛡️ Play Responsibly</span>
+                <span class="rg-badge">ℹ️ BeGambleAware.org</span>
+            </div>
+            <p class="rg-text">Gamble responsibly. Gambling can be addictive.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Live counter animation
+        setInterval(() => {
+            const counter = document.getElementById('onlineCount');
+            const current = parseInt(counter.textContent.replace(',', ''));
+            const change = Math.floor(Math.random() * 50) - 25;
+            counter.textContent = Math.max(5000, current + change).toLocaleString();
+        }, 3000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template 12: Responsible Play | Long-Term Trust</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #f0fdf4;
+            --secondary: #ffffff;
+            --accent: #15803d;
+            --accent-light: #dcfce7;
+            --warning: #ca8a04;
+            --warning-light: #fef9c3;
+            --text: #14532d;
+            --text-muted: #4b5563;
+            --border: #d1d5db;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background: var(--primary); color: var(--text); }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+        /* Header */
+        header {
+            background: var(--secondary);
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--accent-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .header-btns { display: flex; gap: 12px; }
+        .btn { padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+        .btn-primary { background: var(--accent); color: white; }
+
+        /* Hero */
+        .hero {
+            background: var(--secondary);
+            padding: 60px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .hero-text h1 {
+            font-size: clamp(28px, 4vw, 38px);
+            font-weight: 800;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+        .hero-text h1 span { color: var(--accent); }
+        .hero-text p {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.7;
+        }
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: var(--accent);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .hero-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(21, 128, 61, 0.3);
+        }
+
+        /* Responsible Gambling Pledge */
+        .pledge-card {
+            background: var(--accent-light);
+            border: 2px solid var(--accent);
+            border-radius: 16px;
+            padding: 32px;
+        }
+        .pledge-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .pledge-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        .pledge-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .pledge-list {
+            list-style: none;
+        }
+        .pledge-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 0;
+            font-size: 14px;
+            color: var(--text);
+        }
+        .pledge-list .check {
+            color: var(--accent);
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        /* RG Tools Section */
+        .tools-section {
+            padding: 60px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .tool-card {
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            display: flex;
+            gap: 20px;
+            transition: 0.3s;
+        }
+        .tool-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+        .tool-icon {
+            width: 52px;
+            height: 52px;
+            background: var(--accent-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        .tool-content h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .tool-content p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Offer Section */
+        .offer-section {
+            padding: 60px 0;
+            background: var(--secondary);
+            border-top: 1px solid var(--border);
+        }
+        .offer-card {
+            background: var(--primary);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .offer-details h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .offer-value {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+        .offer-desc {
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+        .offer-cta {
+            display: inline-flex;
+            padding: 14px 32px;
+            background: var(--accent);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        /* Plain Language T&Cs */
+        .tcs-plain {
+            background: var(--warning-light);
+            border: 1px solid rgba(202, 138, 4, 0.3);
+            border-radius: 12px;
+            padding: 24px;
+        }
+        .tcs-plain h4 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--warning);
+        }
+        .tcs-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+        .tcs-item .bullet {
+            color: var(--warning);
+            font-weight: 700;
+        }
+
+        /* Trust Section */
+        .trust-section {
+            padding: 40px 0;
+        }
+        .trust-grid {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .trust-badge .icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        /* Payments */
+        .payments-section {
+            padding: 32px 0;
+            background: var(--secondary);
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+        .payments-label { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+        .payments-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .payment-badge {
+            padding: 10px 16px;
+            background: var(--primary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text);
+            color: white;
+            padding: 48px 0;
+            text-align: center;
+        }
+        .rg-badges {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .rg-badge-large {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .rg-badge-large .icon {
+            font-size: 32px;
+        }
+        .rg-badge-large span {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        .rg-text {
+            font-size: 13px;
+            opacity: 0.7;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        .helpline {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .helpline p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        .helpline-number {
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hero-content { grid-template-columns: 1fr; }
+            .tools-grid { grid-template-columns: 1fr; }
+            .offer-card { grid-template-columns: 1fr; }
+            .pledge-card { order: -1; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo">
+                    <div class="logo-icon">🛡️</div>
+                    SafePlay
+                </div>
+                <div class="header-btns">
+                    <button class="btn btn-outline">Log In</button>
+                    <button class="btn btn-primary">Join Safely</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Bet for Fun, <span>Not for Income</span></h1>
+                    <p>We believe gambling should be entertainment, not a financial strategy. That's why we put responsible gambling at the heart of everything we do.</p>
+                    <button class="hero-cta">Join Responsibly →</button>
+                </div>
+                <div class="pledge-card">
+                    <div class="pledge-header">
+                        <div class="pledge-icon">✓</div>
+                        <h3>Our Responsible Gambling Pledge</h3>
+                    </div>
+                    <ul class="pledge-list">
+                        <li><span class="check">✓</span> We'll never encourage you to chase losses</li>
+                        <li><span class="check">✓</span> We'll always show your spending clearly</li>
+                        <li><span class="check">✓</span> We'll make it easy to set limits and take breaks</li>
+                        <li><span class="check">✓</span> We'll never make withdrawals difficult</li>
+                        <li><span class="check">✓</span> We support GamStop self-exclusion</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tools-section">
+        <div class="container">
+            <h2 class="section-title">You're Always in Control</h2>
+            <p class="section-subtitle">Tools to help you gamble safely and stay within your means</p>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon">💰</div>
+                    <div class="tool-content">
+                        <h4>Deposit Limits</h4>
+                        <p>Set daily, weekly, or monthly deposit limits. We'll block deposits once you reach your limit.</p>
+                    </div>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">⏰</div>
+                    <div class="tool-content">
+                        <h4>Session Time Limits</h4>
+                        <p>Set alerts to remind you how long you've been playing. Take breaks when you need them.</p>
+                    </div>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">🚫</div>
+                    <div class="tool-content">
+                        <h4>Reality Checks</h4>
+                        <p>Regular pop-ups showing how much you've won or lost during your session.</p>
+                    </div>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">🔒</div>
+                    <div class="tool-content">
+                        <h4>Self-Exclusion</h4>
+                        <p>Take a break for 24 hours, 7 days, 30 days, or permanently. GamStop integration included.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="offer-section">
+        <div class="container">
+            <div class="offer-card">
+                <div class="offer-details">
+                    <h3>Our Welcome Offer</h3>
+                    <div class="offer-value">£50</div>
+                    <p class="offer-desc">In free bets when you bet £10. No tricks, no hidden catches.</p>
+                    <button class="offer-cta">Claim Offer →</button>
+                </div>
+                <div class="tcs-plain">
+                    <h4>📋 Plain Language Terms</h4>
+                    <div class="tcs-item">
+                        <span class="bullet">•</span>
+                        <span>Bet £10 on any sport at odds of 1/2 or higher</span>
+                    </div>
+                    <div class="tcs-item">
+                        <span class="bullet">•</span>
+                        <span>Get 5 x £10 free bets within 24 hours</span>
+                    </div>
+                    <div class="tcs-item">
+                        <span class="bullet">•</span>
+                        <span>Free bets expire after 7 days</span>
+                    </div>
+                    <div class="tcs-item">
+                        <span class="bullet">•</span>
+                        <span>Free bet stakes aren't returned with winnings</span>
+                    </div>
+                    <div class="tcs-item">
+                        <span class="bullet">•</span>
+                        <span>One offer per person - no multiple accounts</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="trust-section">
+        <div class="container">
+            <div class="trust-grid">
+                <div class="trust-badge">
+                    <div class="icon">🛡️</div>
+                    <div>
+                        <strong>UK Gambling Commission</strong><br>
+                        <span>License #000000</span>
+                    </div>
+                </div>
+                <div class="trust-badge">
+                    <div class="icon">🔒</div>
+                    <div>
+                        <strong>SSL Encrypted</strong><br>
+                        <span>Bank-level security</span>
+                    </div>
+                </div>
+                <div class="trust-badge">
+                    <div class="icon">✅</div>
+                    <div>
+                        <strong>IBAS Certified</strong><br>
+                        <span>Independent disputes</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="payments-section">
+        <div class="container">
+            <p class="payments-label">Secure payment methods:</p>
+            <div class="payments-row">
+                <span class="payment-badge">💳 Visa</span>
+                <span class="payment-badge">💳 Mastercard</span>
+                <span class="payment-badge">🅿️ PayPal</span>
+                <span class="payment-badge">🍎 Apple Pay</span>
+                <span class="payment-badge">🏦 Bank Transfer</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="rg-badges">
+                <div class="rg-badge-large">
+                    <span class="icon">🔞</span>
+                    <span>18+ Only</span>
+                </div>
+                <div class="rg-badge-large">
+                    <span class="icon">🛑</span>
+                    <span>GamStop</span>
+                </div>
+                <div class="rg-badge-large">
+                    <span class="icon">ℹ️</span>
+                    <span>GambleAware</span>
+                </div>
+                <div class="rg-badge-large">
+                    <span class="icon">💬</span>
+                    <span>GamCare</span>
+                </div>
+            </div>
+            <p class="rg-text">Gambling should be fun. If it stops being fun, stop. Set limits, take breaks, and never bet more than you can afford to lose. If you're worried about your gambling, help is available.</p>
+            <div class="helpline">
+                <p>National Gambling Helpline (Free & Confidential)</p>
+                <div class="helpline-number">0808 8020 133</div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

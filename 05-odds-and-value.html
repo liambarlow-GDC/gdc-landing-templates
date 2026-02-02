@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template 5: Odds & Value | Comparison-Style Value Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #111827;
+            --secondary: #1f2937;
+            --card: #1a2332;
+            --accent: #10b981;
+            --accent-light: #d1fae5;
+            --gold: #fbbf24;
+            --text: #ffffff;
+            --text-muted: #9ca3af;
+            --border: rgba(255,255,255,0.08);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background: var(--primary); color: var(--text); }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+        /* Header */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+        .header-btns { display: flex; gap: 12px; }
+        .btn { padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+        .btn-primary { background: var(--accent); color: #000; }
+
+        /* Hero */
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 24px;
+        }
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .hero h1 .highlight { color: var(--accent); }
+        .hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        /* Value Snapshots */
+        .value-section {
+            padding: 60px 0;
+        }
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+        .value-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+        }
+        .value-stat {
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+        .value-label {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+        .value-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Odds Examples */
+        .odds-examples {
+            padding: 60px 0;
+            background: var(--secondary);
+        }
+        .example-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+        .example-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .example-league {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .league-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        .league-name { font-weight: 700; }
+        .league-date { font-size: 13px; color: var(--text-muted); }
+        .boost-badge {
+            background: linear-gradient(135deg, var(--gold), #f59e0b);
+            color: #000;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .match-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .match-row:last-child { border-bottom: none; }
+        .match-teams {
+            font-weight: 600;
+            font-size: 15px;
+        }
+        .match-teams span { color: var(--text-muted); }
+        .odds-display {
+            display: flex;
+            gap: 8px;
+        }
+        .odd-box {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 70px;
+        }
+        .odd-box.boosted {
+            background: rgba(251, 191, 36, 0.15);
+            border-color: rgba(251, 191, 36, 0.4);
+        }
+        .odd-type { font-size: 10px; color: var(--text-muted); text-transform: uppercase; }
+        .odd-value { font-size: 18px; font-weight: 800; color: var(--accent); }
+        .odd-box.boosted .odd-value { color: var(--gold); }
+
+        /* CTA after examples */
+        .example-cta {
+            text-align: center;
+            padding-top: 24px;
+        }
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 40px;
+            background: var(--accent);
+            color: #000;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Trust Section */
+        .trust-section {
+            padding: 60px 0;
+            text-align: center;
+        }
+        .trust-grid {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .trust-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--card);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .trust-text h4 { font-size: 14px; font-weight: 700; }
+        .trust-text p { font-size: 12px; color: var(--text-muted); }
+
+        /* Payments */
+        .payments-section {
+            padding: 40px 0;
+            background: var(--secondary);
+            text-align: center;
+        }
+        .payments-label { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+        .payments-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .payment-badge {
+            padding: 10px 16px;
+            background: var(--card);
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* T&Cs */
+        .tcs-section {
+            padding: 40px 0;
+            text-align: center;
+        }
+        .tcs-box {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0,0,0,0.3);
+            padding: 32px 0;
+            text-align: center;
+        }
+        .rg-badges {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .rg-badge { font-size: 12px; color: var(--text-muted); }
+        .rg-text { font-size: 11px; color: var(--text-muted); }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .value-grid { grid-template-columns: 1fr; }
+            .match-row { flex-direction: column; gap: 12px; align-items: flex-start; }
+            .odds-display { width: 100%; justify-content: space-between; }
+            .trust-grid { flex-direction: column; align-items: center; gap: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo">💰 ValueBet</div>
+                <div class="header-btns">
+                    <button class="btn btn-outline">Log In</button>
+                    <button class="btn btn-primary">Join Now</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">
+                <span>📊</span>
+                Best value odds guaranteed
+            </div>
+            <h1>Better Value on the <span class="highlight">Biggest Leagues</span></h1>
+            <p>Lower margins mean better odds for you. Compare and see the difference.</p>
+        </div>
+    </section>
+
+    <section class="value-section">
+        <div class="container">
+            <h2 class="section-title">Why Our Odds Pay Better</h2>
+            <div class="value-grid">
+                <div class="value-card">
+                    <div class="value-stat">2.5%</div>
+                    <div class="value-label">Average Margin</div>
+                    <div class="value-desc">Industry-low margins on major leagues means more value in your pocket</div>
+                </div>
+                <div class="value-card">
+                    <div class="value-stat">50+</div>
+                    <div class="value-label">Daily Price Boosts</div>
+                    <div class="value-desc">Enhanced odds on popular markets every single day</div>
+                </div>
+                <div class="value-card">
+                    <div class="value-stat">£2.3M</div>
+                    <div class="value-label">Extra Value This Month</div>
+                    <div class="value-desc">Additional winnings paid to customers from better odds</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="odds-examples">
+        <div class="container">
+            <h2 class="section-title">Sample Odds Comparison</h2>
+
+            <!-- Example 1 -->
+            <div class="example-card">
+                <div class="example-header">
+                    <div class="example-league">
+                        <div class="league-icon">⚽</div>
+                        <div>
+                            <div class="league-name">Premier League</div>
+                            <div class="league-date">Saturday 3pm Kickoffs</div>
+                        </div>
+                    </div>
+                    <span class="boost-badge">🔥 PRICE BOOST</span>
+                </div>
+                <div class="match-row">
+                    <div class="match-teams">Arsenal <span>vs</span> Chelsea</div>
+                    <div class="odds-display">
+                        <div class="odd-box boosted">
+                            <div class="odd-type">Home</div>
+                            <div class="odd-value">2.15</div>
+                        </div>
+                        <div class="odd-box">
+                            <div class="odd-type">Draw</div>
+                            <div class="odd-value">3.60</div>
+                        </div>
+                        <div class="odd-box">
+                            <div class="odd-type">Away</div>
+                            <div class="odd-value">3.40</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="match-row">
+                    <div class="match-teams">Man City <span>vs</span> Liverpool</div>
+                    <div class="odds-display">
+                        <div class="odd-box">
+                            <div class="odd-type">Home</div>
+                            <div class="odd-value">1.95</div>
+                        </div>
+                        <div class="odd-box boosted">
+                            <div class="odd-type">Draw</div>
+                            <div class="odd-value">4.00</div>
+                        </div>
+                        <div class="odd-box">
+                            <div class="odd-type">Away</div>
+                            <div class="odd-value">3.75</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="example-cta">
+                    <button class="cta-btn">Bet on Premier League →</button>
+                </div>
+            </div>
+
+            <!-- Example 2 -->
+            <div class="example-card">
+                <div class="example-header">
+                    <div class="example-league">
+                        <div class="league-icon">🏀</div>
+                        <div>
+                            <div class="league-name">NBA</div>
+                            <div class="league-date">Tonight's Games</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="match-row">
+                    <div class="match-teams">Lakers <span>@</span> Celtics</div>
+                    <div class="odds-display">
+                        <div class="odd-box">
+                            <div class="odd-type">Lakers</div>
+                            <div class="odd-value">2.25</div>
+                        </div>
+                        <div class="odd-box boosted">
+                            <div class="odd-type">Celtics</div>
+                            <div class="odd-value">1.72</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="example-cta">
+                    <button class="cta-btn">Bet on NBA →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="trust-section">
+        <div class="container">
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <div class="trust-icon">🛡️</div>
+                    <div class="trust-text">
+                        <h4>Fully Licensed</h4>
+                        <p>UK Gambling Commission</p>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">⚡</div>
+                    <div class="trust-text">
+                        <h4>Fast Payouts</h4>
+                        <p>Withdraw in minutes</p>
+                    </div>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">📱</div>
+                    <div class="trust-text">
+                        <h4>Mobile App</h4>
+                        <p>iOS & Android</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="payments-section">
+        <div class="container">
+            <p class="payments-label">Accepted payment methods:</p>
+            <div class="payments-row">
+                <span class="payment-badge">💳 Visa</span>
+                <span class="payment-badge">💳 Mastercard</span>
+                <span class="payment-badge">🅿️ PayPal</span>
+                <span class="payment-badge">🍎 Apple Pay</span>
+                <span class="payment-badge">🏦 Bank Transfer</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="tcs-section">
+        <div class="container">
+            <div class="tcs-box">
+                <strong>Welcome Offer:</strong> New customers only. 18+. Bet £10 get £50 in free bets. Min deposit £10. Qualifying bet at odds 1/2 (1.5) or greater. Free bets credited within 24 hours. Free bet stakes not included in returns. 7-day expiry. T&Cs apply. BeGambleAware.org
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="rg-badges">
+                <span class="rg-badge">🔞 18+</span>
+                <span class="rg-badge">🛡️ Play Responsibly</span>
+                <span class="rg-badge">ℹ️ BeGambleAware.org</span>
+            </div>
+            <p class="rg-text">Gamble responsibly. Gambling can be addictive.</p>
+        </div>
+    </footer>
+</body>
+</html>

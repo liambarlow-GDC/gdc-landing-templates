@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template 2: Pick Your Path | Segmented Offer Selector</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f0f1a;
+            --secondary: #1a1a2e;
+            --card-bg: #16162a;
+            --sports: #3b82f6;
+            --casino: #8b5cf6;
+            --newbie: #10b981;
+            --text: #ffffff;
+            --text-muted: #9ca3af;
+            --border: rgba(255,255,255,0.08);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .header-btns {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-outline {
+            padding: 10px 20px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--text);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Offer Selector Tabs */
+        .offer-selector {
+            padding: 0 0 80px;
+        }
+
+        .selector-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 16px 32px;
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tab-btn:hover {
+            border-color: rgba(255,255,255,0.2);
+            color: var(--text);
+        }
+
+        .tab-btn.active[data-tab="sports"] {
+            border-color: var(--sports);
+            color: var(--text);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .tab-btn.active[data-tab="casino"] {
+            border-color: var(--casino);
+            color: var(--text);
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        .tab-btn.active[data-tab="newbie"] {
+            border-color: var(--newbie);
+            color: var(--text);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .tab-icon {
+            font-size: 20px;
+        }
+
+        /* Offer Cards */
+        .offer-panels {
+            position: relative;
+        }
+
+        .offer-panel {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .offer-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .offer-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 48px;
+            text-align: center;
+            border: 1px solid var(--border);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .offer-card.sports { border-top: 4px solid var(--sports); }
+        .offer-card.casino { border-top: 4px solid var(--casino); }
+        .offer-card.newbie { border-top: 4px solid var(--newbie); }
+
+        .offer-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+
+        .sports .offer-badge { background: rgba(59, 130, 246, 0.2); color: var(--sports); }
+        .casino .offer-badge { background: rgba(139, 92, 246, 0.2); color: var(--casino); }
+        .newbie .offer-badge { background: rgba(16, 185, 129, 0.2); color: var(--newbie); }
+
+        .offer-value {
+            font-size: clamp(48px, 10vw, 72px);
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .sports .offer-value { color: var(--sports); }
+        .casino .offer-value { color: var(--casino); }
+        .newbie .offer-value { color: var(--newbie); }
+
+        .offer-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .offer-subtitle {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        .offer-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 48px;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 32px;
+        }
+
+        .sports .offer-cta { background: var(--sports); }
+        .sports .offer-cta:hover { background: #2563eb; box-shadow: 0 15px 40px rgba(59, 130, 246, 0.3); }
+        .casino .offer-cta { background: var(--casino); }
+        .casino .offer-cta:hover { background: #7c3aed; box-shadow: 0 15px 40px rgba(139, 92, 246, 0.3); }
+        .newbie .offer-cta { background: var(--newbie); }
+        .newbie .offer-cta:hover { background: #059669; box-shadow: 0 15px 40px rgba(16, 185, 129, 0.3); }
+
+        .offer-trust {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Why Choose Us */
+        .why-section {
+            padding: 60px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .why-item {
+            text-align: center;
+            padding: 24px 16px;
+        }
+
+        .why-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 16px;
+        }
+
+        .why-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .why-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Payment Providers */
+        .payments-section {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .payments-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .payments-grid {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .payment-chip {
+            padding: 12px 20px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* T&Cs by Tab */
+        .tcs-section {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .tcs-content {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        .tcs-content strong {
+            color: var(--text);
+        }
+
+        /* Responsible Gambling */
+        .rg-section {
+            padding: 32px 0;
+            background: rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .rg-badges {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .rg-badge {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .rg-text {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .selector-tabs {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .tab-btn {
+                justify-content: center;
+            }
+
+            .offer-card {
+                padding: 32px 24px;
+            }
+
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .offer-trust {
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">🎯 BetChoice</div>
+                <div class="header-btns">
+                    <button class="btn-outline">Log In</button>
+                    <button class="btn-outline" style="background: var(--text); color: var(--primary);">Join Now</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Choose Your Welcome Bonus</h1>
+            <p>Select the offer that matches your betting style. One account, multiple ways to win.</p>
+        </div>
+    </section>
+
+    <section class="offer-selector">
+        <div class="container">
+            <div class="selector-tabs">
+                <button class="tab-btn active" data-tab="sports" onclick="switchTab('sports')">
+                    <span class="tab-icon">⚽</span>
+                    Sports Betting
+                </button>
+                <button class="tab-btn" data-tab="casino" onclick="switchTab('casino')">
+                    <span class="tab-icon">🎰</span>
+                    Casino Spins
+                </button>
+                <button class="tab-btn" data-tab="newbie" onclick="switchTab('newbie')">
+                    <span class="tab-icon">🌟</span>
+                    New to Betting?
+                </button>
+            </div>
+
+            <div class="offer-panels">
+                <!-- Sports Panel -->
+                <div class="offer-panel active" id="panel-sports">
+                    <div class="offer-card sports">
+                        <span class="offer-badge">Sports Bonus</span>
+                        <div class="offer-value">£50</div>
+                        <h2 class="offer-title">In Free Bets</h2>
+                        <p class="offer-subtitle">Bet £10 on any sport, get £50 in free bets</p>
+                        <button class="offer-cta">Claim Sports Bonus →</button>
+                        <div class="offer-trust">
+                            <span class="trust-item">⚽ 30+ Sports</span>
+                            <span class="trust-item">📊 Best Odds</span>
+                            <span class="trust-item">📱 Live Betting</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Casino Panel -->
+                <div class="offer-panel" id="panel-casino">
+                    <div class="offer-card casino">
+                        <span class="offer-badge">Casino Bonus</span>
+                        <div class="offer-value">200</div>
+                        <h2 class="offer-title">Free Spins</h2>
+                        <p class="offer-subtitle">Deposit £20, get 200 free spins on top slots</p>
+                        <button class="offer-cta">Claim Casino Bonus →</button>
+                        <div class="offer-trust">
+                            <span class="trust-item">🎰 2,000+ Games</span>
+                            <span class="trust-item">🃏 Live Dealers</span>
+                            <span class="trust-item">💎 VIP Rewards</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Newbie Panel -->
+                <div class="offer-panel" id="panel-newbie">
+                    <div class="offer-card newbie">
+                        <span class="offer-badge">Starter Pack</span>
+                        <div class="offer-value">£30</div>
+                        <h2 class="offer-title">Risk-Free First Bet</h2>
+                        <p class="offer-subtitle">If your first bet loses, get it back as a free bet</p>
+                        <button class="offer-cta">Start Betting Safely →</button>
+                        <div class="offer-trust">
+                            <span class="trust-item">📚 Betting Guide</span>
+                            <span class="trust-item">💬 24/7 Support</span>
+                            <span class="trust-item">🛡️ Deposit Limits</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-section">
+        <div class="container">
+            <div class="why-grid">
+                <div class="why-item">
+                    <div class="why-icon">⚡</div>
+                    <h3 class="why-title">Instant Payouts</h3>
+                    <p class="why-desc">Withdraw winnings in minutes</p>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">🛡️</div>
+                    <h3 class="why-title">Fully Licensed</h3>
+                    <p class="why-desc">UK Gambling Commission</p>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">📱</div>
+                    <h3 class="why-title">Mobile App</h3>
+                    <p class="why-desc">Bet anywhere, anytime</p>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">🎁</div>
+                    <h3 class="why-title">Daily Offers</h3>
+                    <p class="why-desc">Rewards for loyal players</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="payments-section">
+        <div class="container">
+            <p class="payments-label">Trusted payment methods:</p>
+            <div class="payments-grid">
+                <span class="payment-chip">💳 Visa</span>
+                <span class="payment-chip">💳 Mastercard</span>
+                <span class="payment-chip">🅿️ PayPal</span>
+                <span class="payment-chip">🍎 Apple Pay</span>
+                <span class="payment-chip">📱 Google Pay</span>
+                <span class="payment-chip">🏦 Bank Transfer</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="tcs-section">
+        <div class="container">
+            <div class="tcs-content" id="tcsContent">
+                <strong>Sports Bonus T&Cs:</strong> New customers only. 18+. Min deposit £10. Place a qualifying bet of £10 at odds 1/2 (1.5) or greater. Free bets credited within 24 hours. Free bet stakes not returned. 7-day expiry. T&Cs apply.
+            </div>
+        </div>
+    </section>
+
+    <footer class="rg-section">
+        <div class="rg-badges">
+            <span class="rg-badge">🔞 18+</span>
+            <span class="rg-badge">🛡️ UKGC Licensed</span>
+            <span class="rg-badge">ℹ️ BeGambleAware.org</span>
+            <span class="rg-badge">🛑 GamStop</span>
+        </div>
+        <p class="rg-text">Please gamble responsibly. Gambling can be addictive.</p>
+    </footer>
+
+    <script>
+        const tcsData = {
+            sports: '<strong>Sports Bonus T&Cs:</strong> New customers only. 18+. Min deposit £10. Place a qualifying bet of £10 at odds 1/2 (1.5) or greater. Free bets credited within 24 hours. Free bet stakes not returned. 7-day expiry. T&Cs apply.',
+            casino: '<strong>Casino Bonus T&Cs:</strong> New customers only. 18+. Min deposit £20. 200 free spins on selected slots. Winnings capped at £100. 40x wagering requirement. 7-day expiry. T&Cs apply.',
+            newbie: '<strong>Starter Pack T&Cs:</strong> New customers only. 18+. First bet up to £30 refunded as free bet if it loses. Min odds 1/1 (2.0). Free bet credited within 24 hours. 7-day expiry. T&Cs apply.'
+        };
+
+        function switchTab(tab) {
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+
+            // Update panels
+            document.querySelectorAll('.offer-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            document.getElementById(`panel-${tab}`).classList.add('active');
+
+            // Update T&Cs
+            document.getElementById('tcsContent').innerHTML = tcsData[tab];
+        }
+    </script>
+</body>
+</html>

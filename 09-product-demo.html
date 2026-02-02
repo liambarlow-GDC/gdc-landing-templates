@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template 9: Product Demo | Try Before You Commit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #f8fafc;
+            --secondary: #ffffff;
+            --dark: #0f172a;
+            --accent: #8b5cf6;
+            --accent-light: #ede9fe;
+            --success: #10b981;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background: var(--primary); color: var(--text); }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+        header {
+            background: var(--secondary);
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 24px; font-weight: 800; color: var(--accent); }
+        .header-btns { display: flex; gap: 12px; }
+        .btn { padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+        .btn-primary { background: var(--accent); color: white; }
+
+        /* Hero */
+        .hero {
+            background: var(--secondary);
+            padding: 60px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .hero-text h1 {
+            font-size: clamp(32px, 4vw, 44px);
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .hero-text h1 span { color: var(--accent); }
+        .hero-text p {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            background: var(--accent);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .hero-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Interactive Demo */
+        .demo-preview {
+            background: var(--dark);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.2);
+        }
+        .demo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .demo-title {
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .demo-dots {
+            display: flex;
+            gap: 6px;
+        }
+        .demo-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #374151;
+        }
+        .demo-dot.active { background: var(--accent); }
+        .demo-screen {
+            background: #1e293b;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .betslip-demo {
+            padding: 20px;
+        }
+        .bet-selection {
+            background: #334155;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        .bet-match {
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .bet-pick {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .bet-outcome {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+        .bet-odds {
+            color: var(--accent);
+            font-size: 18px;
+            font-weight: 800;
+        }
+        .stake-input {
+            background: #334155;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        .stake-label {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+        .stake-field {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .stake-field input {
+            flex: 1;
+            background: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            padding: 12px;
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .quick-stakes {
+            display: flex;
+            gap: 8px;
+        }
+        .quick-stake {
+            background: #475569;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .quick-stake:hover { background: var(--accent); }
+        .returns-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px;
+            background: rgba(139, 92, 246, 0.2);
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        .returns-label { color: #94a3b8; font-size: 13px; }
+        .returns-value { color: var(--success); font-size: 20px; font-weight: 800; }
+        .place-bet-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* How It Works */
+        .how-section {
+            padding: 80px 0;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .section-header h2 { font-size: 32px; font-weight: 800; margin-bottom: 8px; }
+        .section-header p { color: var(--text-muted); font-size: 18px; }
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        .step-card {
+            text-align: center;
+            padding: 32px 24px;
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+        .step-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--accent-light);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin: 0 auto 20px;
+        }
+        .step-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+        .step-desc { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+        /* Features Carousel */
+        .features-section {
+            padding: 60px 0;
+            background: var(--secondary);
+            border-top: 1px solid var(--border);
+        }
+        .feature-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .feature-tab {
+            padding: 12px 24px;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .feature-tab.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+        .feature-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .feature-text h3 { font-size: 24px; font-weight: 700; margin-bottom: 12px; }
+        .feature-text p { color: var(--text-muted); line-height: 1.7; margin-bottom: 24px; }
+        .feature-list {
+            list-style: none;
+        }
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+        .feature-list .check { color: var(--success); font-weight: 700; }
+        .feature-visual {
+            background: var(--dark);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            color: white;
+        }
+        .feature-visual .icon { font-size: 64px; margin-bottom: 16px; }
+
+        /* Offer */
+        .offer-section {
+            padding: 60px 0;
+        }
+        .offer-box {
+            background: var(--accent);
+            border-radius: 20px;
+            padding: 48px;
+            text-align: center;
+            color: white;
+        }
+        .offer-label { font-size: 14px; text-transform: uppercase; letter-spacing: 2px; opacity: 0.8; margin-bottom: 8px; }
+        .offer-value { font-size: 56px; font-weight: 900; margin-bottom: 8px; }
+        .offer-title { font-size: 24px; font-weight: 700; margin-bottom: 24px; }
+        .offer-cta {
+            display: inline-flex;
+            padding: 18px 48px;
+            background: white;
+            color: var(--accent);
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        /* Trust & Payments */
+        .trust-payments {
+            padding: 40px 0;
+            background: var(--secondary);
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+        .trust-row {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .payments-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .payment-badge {
+            padding: 8px 14px;
+            background: var(--primary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* T&Cs */
+        .tcs-section {
+            padding: 32px 0;
+            text-align: center;
+        }
+        .tcs-text {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        .rg-badges {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        .rg-badge { font-size: 13px; opacity: 0.7; }
+        .rg-text { font-size: 12px; opacity: 0.5; }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hero-content { grid-template-columns: 1fr; }
+            .demo-preview { order: -1; }
+            .steps-grid { grid-template-columns: 1fr; }
+            .feature-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo">🎮 TryBet</div>
+                <div class="header-btns">
+                    <button class="btn btn-outline">Log In</button>
+                    <button class="btn btn-primary">Start Free</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>See How <span>Easy</span> Betting Can Be</h1>
+                    <p>Try our interface before you sign up. Experience the smoothest betting platform in the UK with our interactive demo.</p>
+                    <button class="hero-cta">Start with £10 Free →</button>
+                </div>
+                <div class="demo-preview">
+                    <div class="demo-header">
+                        <span class="demo-title">Bet Slip Preview</span>
+                        <div class="demo-dots">
+                            <div class="demo-dot active"></div>
+                            <div class="demo-dot"></div>
+                            <div class="demo-dot"></div>
+                        </div>
+                    </div>
+                    <div class="demo-screen">
+                        <div class="betslip-demo">
+                            <div class="bet-selection">
+                                <div class="bet-match">Arsenal vs Chelsea</div>
+                                <div class="bet-pick">
+                                    <span class="bet-outcome">Arsenal to Win</span>
+                                    <span class="bet-odds">2.15</span>
+                                </div>
+                            </div>
+                            <div class="stake-input">
+                                <div class="stake-label">Your Stake</div>
+                                <div class="stake-field">
+                                    <input type="text" value="£10" readonly>
+                                    <div class="quick-stakes">
+                                        <button class="quick-stake">£5</button>
+                                        <button class="quick-stake">£10</button>
+                                        <button class="quick-stake">£20</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="returns-row">
+                                <span class="returns-label">Potential Returns</span>
+                                <span class="returns-value">£21.50</span>
+                            </div>
+                            <button class="place-bet-btn">Place Bet</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>Placing a bet takes just seconds</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-icon">1️⃣</div>
+                    <h3 class="step-title">Pick Your Market</h3>
+                    <p class="step-desc">Browse thousands of sports and events. Find the bet you want to place.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">2️⃣</div>
+                    <h3 class="step-title">Add to Bet Slip</h3>
+                    <p class="step-desc">Tap to add selections. Build singles or combine for bigger odds.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">3️⃣</div>
+                    <h3 class="step-title">Place & Win</h3>
+                    <p class="step-desc">Enter your stake and confirm. Cash out early or wait for the result.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="container">
+            <div class="feature-tabs">
+                <button class="feature-tab active">Cash Out</button>
+                <button class="feature-tab">Same Game Multi</button>
+                <button class="feature-tab">Bet Builder</button>
+            </div>
+            <div class="feature-content">
+                <div class="feature-text">
+                    <h3>Cash Out Anytime</h3>
+                    <p>Don't wait for the final whistle. Take control of your bets with our instant cash out feature.</p>
+                    <ul class="feature-list">
+                        <li><span class="check">✓</span> Partial cash out available</li>
+                        <li><span class="check">✓</span> Auto cash out at your price</li>
+                        <li><span class="check">✓</span> Real-time value updates</li>
+                        <li><span class="check">✓</span> Works on live bets</li>
+                    </ul>
+                </div>
+                <div class="feature-visual">
+                    <div class="icon">💰</div>
+                    <p>Cash out value: <strong>£18.50</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="offer-section">
+        <div class="container">
+            <div class="offer-box">
+                <div class="offer-label">Welcome Offer</div>
+                <div class="offer-value">£50</div>
+                <h2 class="offer-title">In Free Bets When You Start with £10</h2>
+                <button class="offer-cta">Claim My Bonus →</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="trust-payments">
+        <div class="container">
+            <div class="trust-row">
+                <span class="trust-item">🛡️ UKGC Licensed</span>
+                <span class="trust-item">🔒 SSL Secured</span>
+                <span class="trust-item">⚡ Fast Withdrawals</span>
+            </div>
+            <div class="payments-row">
+                <span class="payment-badge">💳 Visa</span>
+                <span class="payment-badge">💳 Mastercard</span>
+                <span class="payment-badge">🅿️ PayPal</span>
+                <span class="payment-badge">🍎 Apple Pay</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="tcs-section">
+        <div class="container">
+            <p class="tcs-text">New customers only. 18+. Bet £10 get £50 in free bets. Min deposit £10. Qualifying bet at odds 1/2 or greater. Free bets credited within 24 hours. 7-day expiry. T&Cs apply. BeGambleAware.org</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="rg-badges">
+                <span class="rg-badge">🔞 18+</span>
+                <span class="rg-badge">🛡️ Play Responsibly</span>
+                <span class="rg-badge">ℹ️ BeGambleAware.org</span>
+            </div>
+            <p class="rg-text">Gamble responsibly. Gambling can be addictive.</p>
+        </div>
+    </footer>
+</body>
+</html>
